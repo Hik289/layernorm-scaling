@@ -1,6 +1,7 @@
 # The Curse of Depth in Large Language Models
-[[`arxiv`](https://arxiv.org/abs/2502.05795)] 
-[[X(Twitter)](https://x.com/Shiwei_Liu66/status/1889257901346152844)]
+[![arXiv](https://img.shields.io/badge/arXiv-2502.05795-b31b1b.svg)](https://arxiv.org/abs/2502.05795)
+![License](https://img.shields.io/badge/License-MIT-green.svg)
+[![Python](https://img.shields.io/badge/Python-3.9-3776AB.svg)](exp_requirements.txt)
 
 We present the Curse of Depth, a phenomenon in Large Language Models (LLMs) where deeper layers contribute less effectively to training due to the widespread use of Pre-Layer Normalization (Pre-LN). Our analysis identifies this issue as a key bottleneck in LLM optimization and proposes LayerNorm Scaling as a solution to mitigate its impact.
 

@@ -9,6 +9,12 @@ We present the Curse of Depth, a phenomenon in Large Language Models (LLMs) wher
   <img src="scaling.png" alt="Image 2" style="width: 900px; margin: 0 auto;">
 </div>
 
+## At a Glance
+
+- **Research question.** Why do deeper layers contribute less effectively in Pre-LN language models?
+- **Core idea.** LayerNorm Scaling counteracts depth-dependent variance growth so deeper Transformer blocks contribute more during training.
+- **What is included.** Training examples, layer-removal analysis, performance-drop studies, and experiment dependency files.
+
 
 ## Abstract
 

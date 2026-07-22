@@ -9,11 +9,11 @@ We present the Curse of Depth, a phenomenon in Large Language Models (LLMs) wher
   <img src="scaling.png" alt="Image 2" style="width: 900px; margin: 0 auto;">
 </div>
 
-## At a Glance
+## Repository Summary
 
-- **Research question.** Why do deeper layers contribute less effectively in Pre-LN language models?
-- **Core idea.** LayerNorm Scaling counteracts depth-dependent variance growth so deeper Transformer blocks contribute more during training.
-- **What is included.** Training examples, layer-removal analysis, performance-drop studies, and experiment dependency files.
+- **Scope.** Why do deeper layers contribute less effectively in Pre-LN language models?
+- **Method.** LayerNorm Scaling counteracts depth-dependent variance growth so deeper Transformer blocks contribute more during training.
+- **Contents.** Training examples, layer-removal analysis, performance-drop studies, and experiment dependency files.
 
 
 ## Abstract
@@ -89,16 +89,16 @@ python layer_remove.py \
     --save_path ./llama_7b_removed_1
 ```
 
-## Reviewer Guide
+## Artifact Notes
 
-For a reviewer-oriented map of smoke checks, paper-scale entry points, data boundaries, and reporting metadata, see [Artifact Guide](docs/ARTIFACT.md).
+Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Artifact Checklist
+## Reproducibility Notes
 
-- **Code release.** Core implementations, configuration files, and reproduction entry points are versioned in this repository.
-- **Reproducibility.** Start with the smoke or quick-start path before paper-scale runs; record the commit hash, Python version, backend/model identifiers, seeds, and command-line arguments.
-- **Data and credentials.** Large datasets, benchmark downloads, generated outputs, and API keys are intentionally excluded. Use the data and configuration notes above to recreate them or point to local copies.
-- **Reporting.** For paper-scale runs, keep raw run folders immutable and regenerate tables or figures from the logged artifacts with the listed analysis scripts.
+- **Release.** Source code, configuration files, and runnable entry points are tracked here.
+- **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
+- **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
+- **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
 ### 📚Citation
 

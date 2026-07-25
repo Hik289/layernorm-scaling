@@ -3,14 +3,23 @@ from typing import List, Optional
 import numpy as np
 import torch
 
-from transformers import AutoTokenizer, AutoModelForCausalLM
+from transformers import AutoModelForCausalLM, AutoTokenizer
 
-from metrics import *
+try:
+    from .metrics import block_influence
+except ImportError:
+    from metrics import block_influence
 
 
-class ShortHFModel():
+class ShortHFModel:
 
-    def __init__(self, model_name: str, layers_path: str, n_prune_layers: Optional[int] = None):
+    def __init__(
+        self,
+        model_name: str,
+        layers_path: str,
+        n_prune_layers: Optional[int] = None,
+        device: Optional[str] = None,
+    ):
         """
         HuggingFace Model Wrapper
 
@@ -21,9 +30,10 @@ class ShortHFModel():
         """
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.tokenizer.pad_token = self.tokenizer.eos_token
-        self.model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float16)
-        # self.model.params = self.model.to_fp16(self.model.params)
-        self.model.to("cuda")
+        self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
+        dtype = torch.float16 if self.device.type == "cuda" else torch.float32
+        self.model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype)
+        self.model.to(self.device)
 
         modules = layers_path.split(".")
         mod = self.model
@@ -36,9 +46,10 @@ class ShortHFModel():
 
     def remove_layers(
         self,
-        layers_to_remove: Optional[List[int]] = [],
+        layers_to_remove: Optional[List[int]] = None,
         angular: Optional[bool] = False
     ):
+        layers_to_remove = list(layers_to_remove or [])
         if angular:
             assert self.importances, "Need to compute importances with eval_importance()"
             assert self.n_prune_layers, "Need number of layers to prune, set `n_prune_layers`"
@@ -127,14 +138,14 @@ class ShortHFModel():
 
             if max_gen_len == 0:
                 outputs = self.model(
-                    input_ids=inputs.to("cuda"),
-                    attention_mask=attn.to("cuda"),
+                    input_ids=inputs.to(self.device),
+                    attention_mask=attn.to(self.device),
                     output_hidden_states=True,
                 )
             else:
                 outputs = self.model.generate(
-                    input_ids=inputs.to("cuda"),
-                    attention_mask=attn.to("cuda"),
+                    input_ids=inputs.to(self.device),
+                    attention_mask=attn.to(self.device),
                     max_new_tokens=max_gen_len, 
                     do_sample=True,
                     temperature=temperature,

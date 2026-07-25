@@ -41,22 +41,22 @@ bash run_130m.sh pre      3   # Pre-LN
 bash run_130m.sh post     3   # Post-LN
 bash run_130m.sh post_pre 3   # Mix-LN
 bash run_130m.sh cod      3   # LayerNorm Scaling (CoD)
-
-(Note: 3 represents the number of Post-LN layers in Mix-LN.)
 ```
 
+Here, `3` is the number of Post-LN layers used by Mix-LN.
 
-Train a 250M Mode:
+
+Train a 250M model:
 ```bash
 bash run_250m.sh pre      6   # Pre-LN
 bash run_250m.sh post     6   # Post-LN
 bash run_250m.sh post_pre 6   # Mix-LN
 bash run_250m.sh cod      6   # LayerNorm Scaling (CoD)
-
-(Note: 6 represents the number of Post-LN layers in Mix-LN.)
 ```
 
-Train a 350M Mode:
+Here, `6` is the number of Post-LN layers used by Mix-LN.
+
+Train a 350M model:
 ```bash
 bash run_350m.sh pre      6   # Pre-LN
 bash run_350m.sh post     6   # Post-LN
@@ -64,7 +64,7 @@ bash run_350m.sh post_pre 6   # Mix-LN
 bash run_350m.sh cod      6   # LayerNorm Scaling (CoD)
 ```
 
-Train a 1B Mode:
+Train a 1B model:
 ```bash
 bash run_1b.sh pre        6   # Pre-LN
 bash run_1b.sh post       6   # Post-LN
@@ -73,7 +73,7 @@ bash run_1b.sh cod        6   # LayerNorm Scaling (CoD)
 ```
 
 ### Performance Drop
-Calculate the performance drop after removing different layers. We use [lm_eval](https://github.com/EleutherAI/lm-evaluation-harness) to obtain evaluation results. Please refer to its installation instructions to configure `lm_eval``.
+Calculate the performance drop after removing different layers. We use [lm_eval](https://github.com/EleutherAI/lm-evaluation-harness) to obtain evaluation results. Please refer to its installation instructions to configure `lm_eval`.
 ```bash
 git clone https://github.com/EleutherAI/lm-evaluation-harness
 cd lm-evaluation-harness

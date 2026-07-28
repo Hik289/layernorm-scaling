@@ -9,16 +9,19 @@ We present the Curse of Depth, a phenomenon in Large Language Models (LLMs) wher
   <img src="scaling.png" alt="Image 2" style="width: 900px; margin: 0 auto;">
 </div>
 
-## Repository Summary
+## At A Glance
 
-- **Scope.** Why do deeper layers contribute less effectively in Pre-LN language models?
-- **Method.** LayerNorm Scaling counteracts depth-dependent variance growth so deeper Transformer blocks contribute more during training.
-- **Contents.** Training examples, layer-removal analysis, performance-drop studies, and experiment dependency files.
-
+| Artifact review question | Entry point |
+| --- | --- |
+| Research question | Why do deeper layers contribute less effectively in Pre-LN language models? |
+| Core method | LayerNorm Scaling counteracts depth-dependent variance growth so deeper Transformer blocks contribute more during training. |
+| Included artifacts | Training examples, layer-removal analysis, performance-drop studies, and experiment dependency files. |
+| Fast validation | `python -m pytest tests -q` |
+| Paper-scale reproduction | `bash run_130m.sh`, `bash run_250m.sh`, `bash run_350m.sh`, and `bash run_1b.sh`. |
 
 ## Abstract
 
-In this paper, we introduce the Curse of Depth, a concept that highlights, explains, and addresses the recent observation in modern Large Language Models (LLMs) where nearly half of the layers are less effective than expected. We first confirm the wide existence of this phenomenon across the most popular families of LLMs such as Llama, Mistral, DeepSeek, and Qwen. Our analysis, theoretically and empirically, identifies that the underlying reason for the ineffectiveness of deep layers in LLMs is the widespread usage of Pre-Layer Normalization (Pre-LN). While Pre-LN stabilizes the training of Transformer LLMs, its output variance exponentially grows with the model depth, which undesirably causes the derivative of the deep Transformer blocks to be an identity matrix, and therefore barely contributes to the training. To resolve this training pitfall, we propose LayerNorm Scaling, which scales the variance of output of the layer normalization inversely by the square root of its depth. This simple modification mitigates the output variance explosion of deeper Transformer layers, improving their contribution. Our experimental results, spanning model sizes from 130M to 1B, demonstrate that LayerNorm Scaling significantly enhances LLM pre-training performance compared to Pre-LN. Moreover, this improvement seamlessly carries over to supervised fine-tuning. All these gains can be attributed to the fact that LayerNorm Scaling enables deeper layers to contribute more effectively during training.
+In this paper, we introduce the Curse of Depth, a concept that highlights, explains, and addresses the recent observation in modern Large Language Models (LLMs) where nearly half of the layers are less effective than expected. We first confirm the wide existence of this phenomenon across the most popular families of LLMs such as Llama, Mistral, DeepSeek, and Qwen. Our analysis, theoretically and empirically, identifies that the underlying reason for the ineffectiveness of deep layers in LLMs is the widespread usage of Pre-Layer Normalization (Pre-LN). While Pre-LN stabilizes the training of Transformer LLMs, its output variance exponentially grows with the model depth, which undesirably causes the derivative of the deep Transformer blocks to be an identity matrix, and therefore barely contributes to the training. To resolve this training pitfall, we propose LayerNorm Scaling, which scales the variance of output of the layer normalization inversely by the square root of its depth. This simple modification mitigates the output variance explosion of deeper Transformer layers, improving their contribution. Our experimental results, spanning model sizes from 130M to 1B, demonstrate that LayerNorm Scaling significantly enhances LLM pre-training performance compared to Pre-LN. Moreover, this improvement also carries over to supervised fine-tuning. All these gains can be attributed to the fact that LayerNorm Scaling enables deeper layers to contribute more effectively during training.
 
 ## Quick Start
 
@@ -100,7 +103,7 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-### 📚Citation
+## Citation
 
 ```bibtex
 @article{sun2025curse,

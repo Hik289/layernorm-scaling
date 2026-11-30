@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it using the metadata below.
+title: The Curse of Depth in Large Language Models
+type: software
+authors:
+- given-names: Wenfang
+  family-names: Sun
+- given-names: Xinyuan
+  family-names: Song
+- given-names: Pengxiang
+  family-names: Li
+- given-names: Lu
+  family-names: Yin
+- given-names: Yefeng
+  family-names: Zheng
+- given-names: Shiwei
+  family-names: Liu
+repository-code: https://github.com/Hik289/layernorm-scaling

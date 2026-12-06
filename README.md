@@ -1,29 +1,41 @@
+<div align="center">
+
 # The Curse of Depth in Large Language Models
+
 [![arXiv](https://img.shields.io/badge/arXiv-2502.05795-b31b1b.svg)](https://arxiv.org/abs/2502.05795)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.9-3776AB.svg)](exp_requirements.txt)
 
-We present the Curse of Depth, a phenomenon in Large Language Models (LLMs) where deeper layers contribute less effectively to training due to the widespread use of Pre-Layer Normalization (Pre-LN). Our analysis identifies this issue as a key bottleneck in LLM optimization and proposes LayerNorm Scaling as a solution to mitigate its impact.
+<p align="center">
+  <a href="#-at-a-glance"><b>At A Glance</b></a> &nbsp;·&nbsp;
+  <a href="#-abstract"><b>Abstract</b></a> &nbsp;·&nbsp;
+  <a href="#-quick-start"><b>Quick Start</b></a> &nbsp;·&nbsp;
+  <a href="#-citation"><b>Citation</b></a>
+</p>
+
+</div>
 
 <div align="center">
   <img src="scaling.png" alt="Image 2" style="width: 900px; margin: 0 auto;">
 </div>
 
-## At A Glance
+We present the Curse of Depth, a phenomenon in Large Language Models (LLMs) where deeper layers contribute less effectively to training due to the widespread use of Pre-Layer Normalization (Pre-LN). Our analysis identifies this issue as a key bottleneck in LLM optimization and proposes LayerNorm Scaling as a solution to mitigate its impact.
+
+## 📌 At A Glance
 
 | Artifact review question | Entry point |
-| --- | --- |
-| Research question | Why do deeper layers contribute less effectively in Pre-LN language models? |
-| Core method | LayerNorm Scaling counteracts depth-dependent variance growth so deeper Transformer blocks contribute more during training. |
-| Included artifacts | Training examples, layer-removal analysis, performance-drop studies, and experiment dependency files. |
-| Fast validation | `python -m pytest tests -q` |
-| Paper-scale reproduction | `bash run_130m.sh`, `bash run_250m.sh`, `bash run_350m.sh`, and `bash run_1b.sh`. |
+| :-- | :-- |
+| **Research question** | Why do deeper layers contribute less effectively in Pre-LN language models? |
+| **Core method** | LayerNorm Scaling counteracts depth-dependent variance growth so deeper Transformer blocks contribute more during training. |
+| **Included artifacts** | Training examples, layer-removal analysis, performance-drop studies, and experiment dependency files. |
+| **Fast validation** | `python -m pytest tests -q` |
+| **Paper-scale reproduction** | `bash run_130m.sh`, `bash run_250m.sh`, `bash run_350m.sh`, and `bash run_1b.sh`. |
 
-## Abstract
+## 📖 Abstract
 
 In this paper, we introduce the Curse of Depth, a concept that highlights, explains, and addresses the recent observation in modern Large Language Models (LLMs) where nearly half of the layers are less effective than expected. We first confirm the wide existence of this phenomenon across the most popular families of LLMs such as Llama, Mistral, DeepSeek, and Qwen. Our analysis, theoretically and empirically, identifies that the underlying reason for the ineffectiveness of deep layers in LLMs is the widespread usage of Pre-Layer Normalization (Pre-LN). While Pre-LN stabilizes the training of Transformer LLMs, its output variance exponentially grows with the model depth, which undesirably causes the derivative of the deep Transformer blocks to be an identity matrix, and therefore barely contributes to the training. To resolve this training pitfall, we propose LayerNorm Scaling, which scales the variance of output of the layer normalization inversely by the square root of its depth. This simple modification mitigates the output variance explosion of deeper Transformer layers, improving their contribution. Our experimental results, spanning model sizes from 130M to 1B, demonstrate that LayerNorm Scaling significantly enhances LLM pre-training performance compared to Pre-LN. Moreover, this improvement also carries over to supervised fine-tuning. All these gains can be attributed to the fact that LayerNorm Scaling enables deeper layers to contribute more effectively during training.
 
-## Quick Start
+## 🚀 Quick Start
 
 ### Install experiment dependencies
 
@@ -92,18 +104,18 @@ python layer_remove.py \
     --save_path ./llama_7b_removed_1
 ```
 
-## Artifact Notes
+## 📦 Artifact Notes
 
 Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment files, smoke checks, data boundaries, and paper-scale entry points.
 
-## Reproducibility Notes
+## 🔁 Reproducibility Notes
 
 - **Release.** Source code, configuration files, and runnable entry points are tracked here.
 - **Runs.** Start with the smoke or quick-start commands before full grids; record commit hash, Python version, model/backend identifiers, seeds, and command-line arguments.
 - **Data.** Large datasets, benchmark downloads, generated outputs, and API keys are not tracked. Use the data/configuration notes above to recreate or point to local copies.
 - **Reporting.** Keep raw run folders fixed for paper-scale runs and regenerate tables or figures from logged artifacts with the listed scripts.
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @article{sun2025curse,
@@ -114,6 +126,6 @@ Reproduction notes are in [docs/ARTIFACT.md](docs/ARTIFACT.md): environment file
 }
 ```
 
+## 🙏 Acknowledgement
 
-### Acknowledgement
 This repository is built upon the [Mix-LN](https://github.com/pixeli99/MixLN/tree/main) repositories. Thanks for their great work!
